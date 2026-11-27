@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FridayProof — Black Friday deals, checked today</title>
+<meta name="description" content="41 real Black Friday deals, each checked 27 Nov 2026 at its store, with an honest verdict on whether it is really a deal.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">BLACK FRIDAY · 27 NOV 2026 · CYBER MONDAY 30 NOV</p>
+    <h1>Friday<span>Proof</span></h1>
+    <p class="tagline">Black Friday deals, checked today — with the verdict on whether each one is really a deal.</p>
+    <ul class="stats" aria-label="Deal summary">
+      <li><strong id="stat-deals">–</strong><span>deals checked</span></li>
+      <li><strong id="stat-real">–</strong><span>real deals</span></li>
+      <li><strong id="stat-avg">–</strong><span>average discount</span></li>
+      <li><strong id="stat-best">–</strong><span>deepest cut</span></li>
+    </ul>
+    <p class="checked-line" id="checked-line"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Search and filter deals">
+    <label class="search-label">Search
+      <input id="search-input" type="search" placeholder="Try “AirPods”, “OLED”, “Dyson”…">
+    </label>
+    <div class="control-row">
+      <label>Store
+        <select id="store-filter">
+          <option value="All">All stores</option>
+        </select>
+      </label>
+      <label>Discount at least
+        <select id="discount-filter">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort-select">
+          <option value="discount">Biggest discount</option>
+          <option value="saving">Biggest saving ($)</option>
+          <option value="price">Lowest price</option>
+          <option value="verdict">Best verdict first</option>
+        </select>
+      </label>
+      <label class="check-label"><input id="real-only" type="checkbox"> Real deals only</label>
+      <button id="reset-filters" type="button">Reset</button>
+    </div>
+    <div id="category-chips" class="chips" role="group" aria-label="Filter by category"></div>
+  </section>
+
+  <p id="result-count" class="result-count" aria-live="polite"></p>
+  <section id="deal-grid" class="grid" aria-label="Deals"></section>
+  <p id="empty-state" class="empty" hidden>No deals match those filters. Loosen the discount or clear the search.</p>
+
+  <section class="compare" aria-label="Same product at two stores">
+    <h2>Same product, two stores</h2>
+    <p class="section-note">Where a product is on sale at more than one store, here is the honest comparison — no store wins by default.</p>
+    <div id="compare-list" class="compare-list"></div>
+  </section>
+
+  <section class="method" aria-label="How prices were checked">
+    <h2>How a deal earns its verdict</h2>
+    <ul>
+      <li><strong>REAL DEAL</strong> — a new low, or the lowest price seen for that product. Buy it now.</li>
+      <li><strong>STRONG DEAL</strong> — a genuinely good cut on the usual price.</li>
+      <li><strong>ROUTINE SALE</strong> — a small cut, or a first cut on a new product. Fine if you need it today, not a bargain to chase.</li>
+    </ul>
+    <p>Every price on this page was read on 27 November 2026 at the store named, or in a deals roundup that names the store. Each card names its source. The discount is always computed from the two prices shown, so the numbers agree. Prices move fast on Black Friday — check the store link before you buy.</p>
+    <p class="fineprint">FridayProof is an independent deal finder built for shoppers. Store names belong to their owners; links go to the store's own search for the product. No prices are fetched from anywhere at run time — this page works offline from its own files.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>FridayProof · 41 deals checked 27 Nov 2026 · Black Friday 27 Nov – Cyber Monday 30 Nov 2026</p>
+</footer>
+
+<dialog id="deal-dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title"></h2>
+  <div id="dialog-body"></div>
+  <button id="dialog-close" type="button">Close</button>
+</dialog>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
